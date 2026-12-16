@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicle of Realms — PS5 Console Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- FULL-SCREEN DYNAMIC BACKDROP STAGE -->
+  <div class="stage-backdrop" id="stage-backdrop" aria-hidden="true"></div>
+  <div class="stage-overlay" aria-hidden="true"></div>
+
+  <!-- MAIN CONSOLE DASHBOARD SHELL -->
+  <div class="dashboard-shell">
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="top-nav">
+      <nav class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter games by status">
+        <button type="button" class="filter-tab active" data-filter="All" role="tab" aria-selected="true">
+          All
+        </button>
+        <button type="button" class="filter-tab" data-filter="Playing" role="tab" aria-selected="false">
+          Playing
+        </button>
+        <button type="button" class="filter-tab" data-filter="Backlog" role="tab" aria-selected="false">
+          Backlog
+        </button>
+        <button type="button" class="filter-tab" data-filter="Completed" role="tab" aria-selected="false">
+          Completed
+        </button>
+        <button type="button" class="filter-tab" data-filter="Dropped" role="tab" aria-selected="false">
+          Dropped
+        </button>
+      </nav>
+
+      <div class="nav-utilities">
+        <button type="button" class="btn-add-game" id="open-modal-btn">
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <span>Add Game</span>
+        </button>
+
+        <div class="user-avatar" title="Player Profile" aria-label="Player Profile">
+          <span class="avatar-initials">P1</span>
+          <span class="avatar-status-dot" aria-hidden="true"></span>
+        </div>
+
+        <time class="live-clock" id="live-clock" aria-label="Current time">00:00</time>
+      </div>
+    </header>
+
+    <!-- 2. HORIZONTAL GAME TILE RAIL -->
+    <section class="rail-section" aria-label="Game library">
+      <div class="tile-rail" id="tile-rail" role="listbox" aria-label="Select a game"></div>
+    </section>
+
+    <!-- 3. LOWER STAGE: ACTIVE GAME DETAILS & BOTTOM STATS STRIP -->
+    <main class="stage-content">
+      <!-- Dynamic Hero Details (Populated by script.js) -->
+      <section class="hero-details" id="hero-details" aria-live="polite"></section>
+
+      <!-- Bottom Live Stats Strip -->
+      <aside class="stats-strip" aria-label="Library statistics">
+        <div class="stat-pill">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat-pill stat-playing">
+          <span class="stat-label">Playing</span>
+          <span class="stat-value" id="stat-playing">0</span>
+        </div>
+        <div class="stat-pill stat-backlog">
+          <span class="stat-label">Backlog</span>
+          <span class="stat-value" id="stat-backlog">0</span>
+        </div>
+        <div class="stat-pill stat-completed">
+          <span class="stat-label">Completed</span>
+          <span class="stat-value" id="stat-completed">0</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 4. ADD GAME FROSTED-GLASS MODAL POPUP -->
+  <div class="modal-backdrop" id="add-game-modal" hidden aria-hidden="true">
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Game Library</p>
+          <h2 class="modal-title" id="modal-title">Add a New Game</h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="close-modal-btn"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form class="modal-form" id="game-form">
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label for="game-title">Title</label>
+            <input
+              type="text"
+              id="game-title"
+              name="title"
+              placeholder="e.g., Marvel's Spider-Man 2"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="game-platform">Platform</label>
+            <select id="game-platform" name="platform">
+              <option value="PS5">PS5</option>
+              <option value="PC">PC</option>
+              <option value="Nintendo Switch">Nintendo Switch</option>
+              <option value="Mobile">Mobile</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="game-status">Status</label>
+            <select id="game-status" name="status">
+              <option value="Playing">Playing</option>
+              <option value="Backlog" selected>Backlog</option>
+              <option value="Completed">Completed</option>
+              <option value="Dropped">Dropped</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="game-rating">Rating</label>
+            <select id="game-rating" name="rating">
+              <option value="">Unrated</option>
+              <option value="5">★★★★★ (5 Stars)</option>
+              <option value="4">★★★★☆ (4 Stars)</option>
+              <option value="3">★★★☆☆ (3 Stars)</option>
+              <option value="2">★★☆☆☆ (2 Stars)</option>
+              <option value="1">★☆☆☆☆ (1 Star)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="game-cover">Cover Art</label>
+            <select id="game-cover" name="cover">
+              <option value="">Default Console Backdrop</option>
+              <option value="images/gow-ragnarok.avif">God of War Ragnarök (gow-ragnarok.avif)</option>
+              <option value="images/hades_2.avif">Hades II (hades_2.avif)</option>
+              <option value="images/hogwarts_legacy.avif">Hogwarts Legacy (hogwarts_legacy.avif)</option>
+              <option value="images/last_of_us.jpg">The Last of Us Part II (last_of_us.jpg)</option>
+              <option value="images/rdr2.webp">Red Dead Redemption II (rdr2.webp)</option>
+              <option value="images/gta_6.jpg">Grand Theft Auto VI (gta_6.jpg)</option>
+              <option value="images/path_of_exile_2.jpg">Path of Exile 2 (path_of_exile_2.jpg)</option>
+              <option value="images/spiderman.jpg">Marvel's Spider-Man 2 (spiderman.jpg)</option>
+              <option value="images/detroit.jpeg">Detroit: Become Human (detroit.jpeg)</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="game-notes">Notes</label>
+            <textarea
+              id="game-notes"
+              name="notes"
+              rows="3"
+              placeholder="e.g., Reached Chronos, testing Staff builds..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Add to Library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
